@@ -7,20 +7,22 @@ export default {
   theme: {
     extend: {
       colors: {
-        // World Mode Colors
-        'world-bg': '#0a0a0a',
+        // World Mode Colors - soft gradients, not black
+        'world-bg': '#0f0f0f',
+        'world-surface': '#1a1a1a',
         'world-accent': '#39ff14',
         'world-secondary': '#ff6b35',
         'world-text': '#ffffff',
-        'world-muted': 'rgba(255, 255, 255, 0.7)',
+        'world-muted': 'rgba(255, 255, 255, 0.6)',
         
-        // Build Mode Colors
-        'build-bg': '#fafafa',
+        // Build Mode Colors - hard whites, visible structure
+        'build-bg': '#fefefe',
         'build-surface': '#ffffff',
-        'build-border': '#e5e7eb',
+        'build-border': '#d1d5db',
         'build-text': '#111827',
         'build-muted': '#6b7280',
         'build-accent': '#3b82f6',
+        'build-grid': '#e5e7eb',
       },
       fontFamily: {
         'world': ['Inter', 'system-ui', 'sans-serif'],
@@ -28,11 +30,12 @@ export default {
         'grotesk': ['Inter', 'system-ui', 'sans-serif'],
       },
       animation: {
-        'grain': 'grain 8s steps(10) infinite',
-        'glow': 'glow 2s ease-in-out infinite alternate',
-        'float': 'float 6s ease-in-out infinite',
-        'draw-line': 'drawLine 1.5s ease-out forwards',
-        'fade-slide-up': 'fadeSlideUp 0.8s ease-out forwards',
+        'grain': 'grain 12s steps(10) infinite',
+        'glow': 'glow 3s ease-in-out infinite alternate',
+        'float': 'float 8s ease-in-out infinite',
+        'draw-line': 'drawLine 2s ease-out forwards',
+        'fade-slide-up': 'fadeSlideUp 1s ease-out forwards',
+        'scan': 'scan 0.4s linear forwards',
       },
       keyframes: {
         grain: {
@@ -49,19 +52,23 @@ export default {
         },
         glow: {
           '0%': { boxShadow: '0 0 5px currentColor' },
-          '100%': { boxShadow: '0 0 20px currentColor, 0 0 30px currentColor' },
+          '100%': { boxShadow: '0 0 30px currentColor, 0 0 50px currentColor' },
         },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-10px)' },
+          '50%': { transform: 'translateY(-15px)' },
         },
         drawLine: {
           'from': { width: '0%' },
           'to': { width: '100%' },
         },
         fadeSlideUp: {
-          'from': { opacity: '0', transform: 'translateY(30px)' },
+          'from': { opacity: '0', transform: 'translateY(40px)' },
           'to': { opacity: '1', transform: 'translateY(0)' },
+        },
+        scan: {
+          '0%': { transform: 'translateY(-100%)' },
+          '100%': { transform: 'translateY(100vh)' },
         }
       },
       backdropBlur: {

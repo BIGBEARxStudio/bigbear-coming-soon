@@ -36,13 +36,27 @@ const Footer = () => {
           transition={{ duration: 1, delay: 0.3 }}
         >
           {isWorldMode ? (
-            <p className="text-world-muted/50 font-build text-sm tracking-wider">
-              © BIGBEAR — STREETWORLD IN CONSTRUCTION
-            </p>
+            <div className="space-y-2">
+              <p className="text-world-muted/50 font-build text-sm tracking-wider">
+                © BIGBEAR — STREETWORLD IN CONSTRUCTION
+              </p>
+              {/* Official recovery email - subtle integration */}
+              <motion.div
+                className="text-world-muted/30 font-build text-xs"
+                initial={{ opacity: 0 }}
+                animate={isInView ? { opacity: 1 } : {}}
+                transition={{ delay: 1, duration: 1 }}
+              >
+                <span className="text-world-accent/50">recovery:</span> officialxbigbear@gmail.com
+              </motion.div>
+            </div>
           ) : (
-            <div className="font-build text-sm text-build-muted">
+            <div className="font-build text-sm text-build-muted space-y-2">
               <div className="text-xs mb-1">/footer.jsx</div>
               <div>// © BIGBEAR — Development Environment</div>
+              <div className="text-xs text-build-muted/60">
+                <span className="text-build-accent">const</span> recovery = "officialxbigbear@gmail.com"
+              </div>
             </div>
           )}
           
