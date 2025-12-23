@@ -6,6 +6,8 @@ const BuildStatus = () => {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "-50px" })
   const [cursorVisible, setCursorVisible] = useState(true)
+  const [isBuilding, setIsBuilding] = useState(false)
+  const [buildStep, setBuildStep] = useState(0)
   const { isWorldMode } = useModeStore()
 
   // Blinking cursor effect
@@ -15,6 +17,34 @@ const BuildStatus = () => {
     }, 800)
     return () => clearInterval(interval)
   }, [])
+
+  // Building effect - only in light mode when section comes into view
+  useEffect(() => {
+    if (!isWorldMode && isInView && !isBuilding) {
+      setIsBuilding(true)
+      
+      // Step-by-step building sequence
+      const buildSequence = [
+        () => setBuildStep(1), // Header appears
+        () => setBuildStep(2), // Border draws
+        () => setBuildStep(3), // Content types in
+        () => setBuildStep(4), // Status items appear
+        () => setBuildStep(5), // Footer completes
+      ]
+      
+      buildSequence.forEach((step, index) => {
+        setTimeout(step, index * 400)
+      })
+    }
+  }, [isWorldMode, isInView, isBuilding])
+
+  // Reset building state when switching modes
+  useEffect(() => {
+    if (isWorldMode) {
+      setIsBuilding(false)
+      setBuildStep(0)
+    }
+  }, [isWorldMode])
 
   const worldStatus = [
     { label: "World design", status: "in progress" },
@@ -46,7 +76,7 @@ const BuildStatus = () => {
 
         <motion.div
           className={`
-            border backdrop-blur-sm transition-all duration-800 ease-out
+            border backdrop-blur-sm transition-all duration-800 ease-out relative
             ${isWorldMode 
               ? 'bg-world-bg/5 border-world-text/10' 
               : 'bg-build-surface border-build-border shadow-sm'
@@ -116,68 +146,114 @@ const BuildStatus = () => {
               </motion.div>
             </div>
           ) : (
-            /* Build Mode: System panel */
-            <div className="p-6">
-              <div className="text-xs text-build-muted mb-4 font-build">/status.jsx</div>
-              
-              <motion.div
-                className="flex items-center gap-3 mb-6"
-                initial={{ opacity: 0 }}
-                animate={isInView ? { opacity: 1 } : {}}
-                transition={{ delay: 0.3, duration: 0.8 }}
-              >
-                <span className="text-build-accent font-build">const</span>
-                <span className="text-build-text font-build">buildStatus</span>
-                <span className="text-build-muted font-build">=</span>
-                <span className="text-build-accent font-build">{'{'}</span>
-              </motion.div>
+            /* Build Mode: System panel with building effect */
+            <div className="relative overflow-hidden">
+              {/* Building overlay effect */}
+              {isBuilding && buildStep < 5 && (
+                <motion.div
+                  className="absolute inset-0 bg-build-bg z-10 flex items-center justify-center"
+                  initial={{ opacity: 1 }}
+                  animate={{ opacity: buildStep >= 5 ? 0 : 1 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <div className="font-build text-sm text-build-muted flex items-center gap-2">
+                    <motion.div
+                      className="w-2 h-2 bg-build-accent rounded-full"
+                      animate={{ scale: [1, 1.2, 1] }}
+                      transition={{ duration: 0.8, repeat: Infinity }}
+                    />
+                    <span>Building component...</span>
+                  </div>
+                </motion.div>
+              )}
 
-              <div className="ml-4 space-y-3 font-build text-sm">
-                {statusItems.map((item, index) => (
+              <div className="p-6">
+                {/* Header - appears first */}
+                <motion.div
+                  className="text-xs text-build-muted mb-4 font-build"
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: buildStep >= 1 ? 1 : 0, y: buildStep >= 1 ? 0 : -10 }}
+                  transition={{ duration: 0.4 }}
+                >
+                  /status.jsx
+                </motion.div>
+                
+                {/* Border draws in */}
+                <motion.div
+                  className="border-l-2 border-build-accent pl-4"
+                  initial={{ height: 0 }}
+                  animate={{ height: buildStep >= 2 ? 'auto' : 0 }}
+                  transition={{ duration: 0.6 }}
+                >
+                  {/* Content types in */}
                   <motion.div
-                    key={index}
-                    className="flex items-center gap-2"
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={isInView ? { opacity: 1, x: 0 } : {}}
-                    transition={{ 
-                      delay: 0.5 + (index * 0.2), 
-                      duration: 0.8,
-                      ease: "easeOut"
-                    }}
+                    className="flex items-center gap-3 mb-6"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: buildStep >= 3 ? 1 : 0 }}
+                    transition={{ delay: 0.2, duration: 0.4 }}
                   >
-                    <span className="text-build-accent">"{item.label}"</span>
-                    <span className="text-build-muted">:</span>
-                    <span className="text-build-text">"{item.status}"</span>
-                    <span className="text-build-muted">,</span>
+                    <span className="text-build-accent font-build">const</span>
+                    <span className="text-build-text font-build">buildStatus</span>
+                    <span className="text-build-muted font-build">=</span>
+                    <span className="text-build-accent font-build">{'{'}</span>
                   </motion.div>
-                ))}
+
+                  {/* Status items appear with stagger */}
+                  <div className="ml-4 space-y-3 font-build text-sm">
+                    {statusItems.map((item, index) => (
+                      <motion.div
+                        key={index}
+                        className="flex items-center gap-2"
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ 
+                          opacity: buildStep >= 4 ? 1 : 0, 
+                          x: buildStep >= 4 ? 0 : -10 
+                        }}
+                        transition={{ 
+                          delay: 0.1 * index,
+                          duration: 0.3
+                        }}
+                      >
+                        <span className="text-build-accent">"{item.label}"</span>
+                        <span className="text-build-muted">:</span>
+                        <span className="text-build-text">"{item.status}"</span>
+                        <span className="text-build-muted">,</span>
+                      </motion.div>
+                    ))}
+                  </div>
+
+                  {/* Closing bracket */}
+                  <motion.div
+                    className="mt-4 font-build"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: buildStep >= 4 ? 1 : 0 }}
+                    transition={{ delay: 0.4, duration: 0.3 }}
+                  >
+                    <span className="text-build-accent">{'}'}</span>
+                  </motion.div>
+                </motion.div>
+
+                {/* Footer completes last */}
+                <motion.div
+                  className="mt-6 pt-4 border-t border-build-border text-sm text-build-muted font-build"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ 
+                    opacity: buildStep >= 5 ? 1 : 0, 
+                    y: buildStep >= 5 ? 0 : 10 
+                  }}
+                  transition={{ duration: 0.4 }}
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="text-build-accent">✓</span>
+                    <span>Build process running</span>
+                    <motion.span
+                      className={`inline-block w-2 h-4 bg-build-accent ml-1 transition-opacity duration-200 ${
+                        cursorVisible ? 'opacity-100' : 'opacity-0'
+                      }`}
+                    />
+                  </div>
+                </motion.div>
               </div>
-
-              <motion.div
-                className="mt-4 font-build"
-                initial={{ opacity: 0 }}
-                animate={isInView ? { opacity: 1 } : {}}
-                transition={{ delay: 1.2, duration: 0.8 }}
-              >
-                <span className="text-build-accent">{'}'}</span>
-              </motion.div>
-
-              <motion.div
-                className="mt-6 pt-4 border-t border-build-border text-sm text-build-muted font-build"
-                initial={{ opacity: 0 }}
-                animate={isInView ? { opacity: 1 } : {}}
-                transition={{ delay: 1.4, duration: 0.8 }}
-              >
-                <div className="flex items-center gap-2">
-                  <span className="text-build-accent">✓</span>
-                  <span>Build process running</span>
-                  <motion.span
-                    className={`inline-block w-2 h-4 bg-build-accent ml-1 transition-opacity duration-200 ${
-                      cursorVisible ? 'opacity-100' : 'opacity-0'
-                    }`}
-                  />
-                </div>
-              </motion.div>
             </div>
           )}
         </motion.div>
