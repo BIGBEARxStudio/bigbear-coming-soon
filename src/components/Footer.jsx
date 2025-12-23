@@ -1,22 +1,13 @@
 import { motion } from 'framer-motion'
-import { useTheme } from '../context/ThemeContext'
 
 const Footer = () => {
-  const { isDark } = useTheme()
-
   return (
-    <footer className={`py-16 px-6 border-t transition-colors duration-800 ${
-      isDark ? 'border-white/10' : 'border-ide-border'
-    }`}>
+    <footer className="py-16 px-6 border-t border-white/10">
       <div className="max-w-6xl mx-auto">
         
         {/* Animated divider line */}
         <motion.div
-          className={`w-full h-px mx-auto mb-8 transition-colors duration-800 ${
-            isDark 
-              ? 'bg-gradient-to-r from-transparent via-street-green to-transparent'
-              : 'bg-gradient-to-r from-transparent via-ide-accent to-transparent'
-          }`}
+          className="w-full h-px bg-gradient-to-r from-transparent via-street-green to-transparent mb-8"
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
@@ -31,20 +22,13 @@ const Footer = () => {
           viewport={{ once: true }}
           transition={{ duration: 1, delay: 0.3 }}
         >
-          <p className={`font-mono text-sm tracking-wider transition-colors duration-800 ${
-            isDark ? 'text-white/50' : 'text-gray-500'
-          }`}>
-            {isDark 
-              ? "© BIGBEAR — STREETWORLD IN CONSTRUCTION"
-              : "// © BIGBEAR — Development Environment"
-            }
+          <p className="text-white/50 font-mono text-sm tracking-wider">
+            © BIGBEAR — STREETWORLD IN CONSTRUCTION
           </p>
           
           {/* Subtle pulsing dot */}
           <motion.div
-            className={`w-2 h-2 rounded-full mx-auto mt-4 transition-colors duration-800 ${
-              isDark ? 'bg-street-green' : 'bg-ide-accent'
-            }`}
+            className="w-2 h-2 bg-street-green rounded-full mx-auto mt-4"
             animate={{
               opacity: [0.3, 1, 0.3],
               scale: [1, 1.2, 1]
@@ -59,16 +43,11 @@ const Footer = () => {
 
         {/* Hidden easter egg - subtle text that appears on hover */}
         <motion.div
-          className={`text-center mt-8 opacity-0 hover:opacity-30 transition-opacity duration-1000 cursor-default ${
-            isDark ? 'text-white/20' : 'text-gray-300'
-          }`}
+          className="text-center mt-8 opacity-0 hover:opacity-30 transition-opacity duration-1000 cursor-default"
           whileHover={{ opacity: 0.3 }}
         >
-          <p className="font-mono text-xs">
-            {isDark 
-              ? "This page is not waiting. It's watching."
-              : "// TODO: Launch when ready"
-            }
+          <p className="text-white/20 font-mono text-xs">
+            This page is not waiting. It's watching.
           </p>
         </motion.div>
       </div>

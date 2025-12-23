@@ -1,6 +1,8 @@
-# BIGBEAR - Coming Soon
+# BIGBEAR - Coming Soon (Original Streetworld)
 
 A digital streetworld blending street culture, design, web experiments, and mascot-driven storytelling.
+
+> **This is the original streetworld-only version** - pure underground energy without theme switching.
 
 ## 🐻 About
 
@@ -13,17 +15,17 @@ This coming-soon website captures the underground, mysterious energy of a digita
 - **React** + **Vite** - Fast development and build
 - **Tailwind CSS** - Utility-first styling
 - **Framer Motion** - Smooth, weighty animations
-- **Dual Theme System** - Street mode ↔ IDE mode
+- **Dark Mode Only** - Built for the underground
 
 ## ✨ Features
 
 - **Fullscreen Hero** - Floating BigBear mascot with breathing animations
-- **Signal Section** - Minimal copy blocks that fade in on scroll
+- **Signal Section** - "Not a brand. Not a drop. A world in progress."
 - **Build Status** - Terminal-style status card with blinking cursor
 - **Join The Den** - Email capture with glowing interactions
-- **Theme Toggle** - Seamless transition between street and IDE modes
+- **Pure Street Aesthetic** - Deep asphalt black with toxic green accents
 - **Responsive Design** - Works on all devices
-- **Dark Mode First** - Built for the underground
+- **Underground Vibes** - Late-night, streetlight glow energy
 
 ## 🎨 Design Philosophy
 
@@ -46,17 +48,14 @@ npm run dev
 npm run build
 ```
 
-## 🌙 Theme Modes
+## 🌙 Street Mode Only
 
-**Dark Mode (Street):**
+**Pure Underground Energy:**
 - Deep asphalt black with grain overlay
-- Toxic green accents
+- Toxic green (#39ff14) and orange (#ff6b35) accents
 - Floating mascot with street energy
-
-**Light Mode (IDE):**
-- Clean coding interface
-- Terminal windows with syntax highlighting
-- Typing animations and blinking cursors
+- Crosshair cursor for that underground feel
+- No compromises, no corporate vibes
 
 ## 📁 Project Structure
 
@@ -67,19 +66,21 @@ src/
 │   ├── SignalSection.jsx
 │   ├── BuildStatus.jsx
 │   ├── JoinTheDen.jsx
-│   ├── Footer.jsx
-│   └── ThemeToggle.jsx
-├── context/            # React context
-│   └── ThemeContext.jsx
+│   └── Footer.jsx
 ├── App.jsx            # Main app component
 └── index.css          # Global styles
 ```
 
-## 🎯 Coming Soon
+## 🎯 Current Status
 
 - World design: in progress
 - Drops: loading
 - Experiments: unstable
+
+## 🔀 Other Versions
+
+- **main branch**: Dual-theme system (Street ↔ IDE mode)
+- **streetworld-original branch**: This version - pure streetworld energy
 
 ---
 

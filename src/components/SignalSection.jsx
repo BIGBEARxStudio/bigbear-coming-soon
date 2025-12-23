@@ -1,15 +1,15 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
-import { useTheme } from '../context/ThemeContext'
 
 const SignalSection = () => {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "-100px" })
-  const { isDark } = useTheme()
 
-  const signals = isDark 
-    ? ["Not a brand.", "Not a drop.", "A world in progress."]
-    : ["// Initializing systems...", "// Loading modules...", "// Ready for deployment."]
+  const signals = [
+    "Not a brand.",
+    "Not a drop.", 
+    "A world in progress."
+  ]
 
   const containerVariants = {
     hidden: {},
@@ -52,62 +52,28 @@ const SignalSection = () => {
               variants={itemVariants}
               className="text-center"
             >
-              {isDark ? (
-                <h2 className="text-4xl md:text-6xl font-black font-grotesk text-white/90 tracking-tight">
-                  {signal}
-                </h2>
-              ) : (
-                <div className="terminal-window max-w-2xl mx-auto">
-                  <div className="terminal-header">
-                    <div className="terminal-dot red"></div>
-                    <div className="terminal-dot yellow"></div>
-                    <div className="terminal-dot green"></div>
-                    <span className="text-xs text-gray-500 ml-2 font-mono">terminal</span>
-                  </div>
-                  <div className="p-6 bg-white">
-                    <motion.div
-                      className="font-mono text-lg text-ide-text"
-                      initial={{ width: 0 }}
-                      animate={isInView ? { width: "100%" } : {}}
-                      transition={{ 
-                        delay: 0.8 + (index * 0.8),
-                        duration: 2,
-                        ease: "easeOut"
-                      }}
-                      style={{ 
-                        overflow: 'hidden',
-                        whiteSpace: 'nowrap',
-                        borderRight: '2px solid #0366d6'
-                      }}
-                    >
-                      <span className="text-green-600">$</span> {signal}
-                    </motion.div>
-                  </div>
-                </div>
-              )}
+              <h2 className="text-4xl md:text-6xl font-black font-grotesk text-white/90 tracking-tight">
+                {signal}
+              </h2>
               
-              {/* Subtle underline that appears with text - only in dark mode */}
-              {isDark && (
-                <motion.div
-                  className="w-24 h-1 bg-street-green mx-auto mt-6"
-                  initial={{ scaleX: 0 }}
-                  animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
-                  transition={{ 
-                    delay: 0.8 + (index * 0.8) + 0.5,
-                    duration: 0.8,
-                    ease: "easeOut"
-                  }}
-                />
-              )}
+              {/* Subtle underline that appears with text */}
+              <motion.div
+                className="w-24 h-1 bg-street-green mx-auto mt-6"
+                initial={{ scaleX: 0 }}
+                animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
+                transition={{ 
+                  delay: 0.8 + (index * 0.8) + 0.5,
+                  duration: 0.8,
+                  ease: "easeOut"
+                }}
+              />
             </motion.div>
           ))}
         </motion.div>
 
         {/* Ambient pulse effect */}
         <motion.div
-          className={`absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full pointer-events-none transition-colors duration-800 ${
-            isDark ? 'bg-street-green/5' : 'bg-ide-accent/5'
-          }`}
+          className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-street-green/5 pointer-events-none"
           animate={{
             scale: [1, 1.2, 1],
             opacity: [0.1, 0.2, 0.1]
