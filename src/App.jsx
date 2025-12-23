@@ -50,18 +50,10 @@ function App() {
       )}
 
       {/* World Mode: Grain overlay */}
-      <motion.div 
-        className="world-grain"
-        animate={{ opacity: isWorldMode ? 0.03 : 0 }}
-        transition={{ duration: 0.8 }}
-      />
+      <div className={`world-grain ${isWorldMode ? 'active' : ''}`} />
       
       {/* Build Mode: Grid overlay */}
-      <motion.div 
-        className="build-grid"
-        animate={{ opacity: isWorldMode ? 0 : 1 }}
-        transition={{ duration: 0.8 }}
-      />
+      <div className={`build-grid ${!isWorldMode ? 'active' : ''}`} />
 
       {/* Subtle background movement */}
       <motion.div 

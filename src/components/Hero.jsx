@@ -40,7 +40,7 @@ const Hero = () => {
           {isWorldMode ? (
             <>
               {/* World Mode: BigBear mascot placeholder */}
-              <div className="text-6xl font-black text-world-muted select-none">
+              <div className="text-6xl font-black text-white/30 select-none">
                 🐻
               </div>
               
@@ -84,10 +84,7 @@ const Hero = () => {
           transition={{ duration: 1, delay: 0.3 }}
         >
           {isWorldMode ? (
-            <h1 className={`
-              text-6xl md:text-8xl font-black tracking-tight
-              font-world transition-all duration-800
-            `}>
+            <h1 className="text-6xl md:text-8xl font-black tracking-tight font-world text-white">
               BIGBEAR IS{' '}
               <span className="text-world-accent">
                 BUILDING.
@@ -108,7 +105,7 @@ const Hero = () => {
           className={`
             text-xl md:text-2xl mb-12 font-medium transition-all duration-800
             ${isWorldMode 
-              ? 'text-world-muted font-world' 
+              ? 'text-white/70 font-world' 
               : 'text-build-muted font-build text-sm'
             }
           `}
@@ -167,7 +164,7 @@ const Hero = () => {
             className={`
               px-8 py-4 border-2 font-bold text-lg rounded-none transition-all duration-800
               ${isWorldMode 
-                ? 'border-world-muted/30 text-world-muted hover:border-world-secondary hover:text-world-secondary font-world'
+                ? 'border-white/30 text-white hover:border-world-secondary hover:text-world-secondary font-world'
                 : 'border-build-border text-build-muted hover:border-build-accent hover:text-build-accent font-build text-sm'
               }
             `}

@@ -75,10 +75,7 @@ const SignalSection = () => {
             >
               {isWorldMode ? (
                 <>
-                  <h2 className={`
-                    text-4xl md:text-6xl font-black tracking-tight
-                    font-world text-world-text/90 transition-all duration-800
-                  `}>
+                  <h2 className="text-4xl md:text-6xl font-black tracking-tight font-world text-white/90">
                     {signal}
                   </h2>
                   

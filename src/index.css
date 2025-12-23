@@ -39,9 +39,13 @@
   background-size: 50px 50px;
   animation: grain 8s steps(10) infinite;
   pointer-events: none;
-  opacity: 0.03;
+  opacity: 0;
   z-index: 1;
   transition: opacity 0.8s ease;
+}
+
+.world-grain.active {
+  opacity: 0.03;
 }
 
 /* Build Mode Grid */
@@ -75,7 +79,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--scrollbar-color, #39ff14);
+  background: #39ff14;
   border-radius: 1px;
   transition: background 0.8s ease;
 }
