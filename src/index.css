@@ -2,6 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
+
 @layer base {
   html {
     font-family: 'Inter', system-ui, sans-serif;
@@ -9,24 +11,24 @@
   
   body {
     background: #0a0a0a;
-    background-image: 
-      radial-gradient(circle at 25% 25%, #1a1a1a 0%, transparent 50%),
-      radial-gradient(circle at 75% 75%, #151515 0%, transparent 50%);
     min-height: 100vh;
     transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  body.light-theme {
-    background: #f8f9fa;
-    background-image: 
-      linear-gradient(90deg, #e9ecef 1px, transparent 1px),
-      linear-gradient(#e9ecef 1px, transparent 1px);
-    background-size: 20px 20px;
+  /* Respect reduced motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-/* Grain overlay */
-.grain-overlay {
+/* World Mode Grain Overlay */
+.world-grain {
   position: fixed;
   top: -50%;
   left: -50%;
@@ -42,107 +44,81 @@
   transition: opacity 0.8s ease;
 }
 
-.light-theme .grain-overlay {
+/* Build Mode Grid */
+.build-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(0,0,0,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
   opacity: 0;
+  z-index: 1;
+  transition: opacity 0.8s ease;
 }
 
-/* Custom scrollbar */
+.build-grid.active {
+  opacity: 1;
+}
+
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 2px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #39ff14;
+  background: var(--scrollbar-color, #39ff14);
   border-radius: 1px;
+  transition: background 0.8s ease;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #2ecc11;
+/* Mode-specific scrollbar colors */
+.world-mode ::-webkit-scrollbar-thumb {
+  background: #39ff14;
 }
 
-.light-theme ::-webkit-scrollbar-track {
-  background: #f8f9fa;
+.build-mode ::-webkit-scrollbar-thumb {
+  background: #3b82f6;
 }
 
-.light-theme ::-webkit-scrollbar-thumb {
-  background: #6c757d;
+/* Gutter styling for build mode */
+.build-gutter {
+  position: relative;
 }
 
-.light-theme ::-webkit-scrollbar-thumb:hover {
-  background: #495057;
+.build-gutter::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(to bottom, #3b82f6, transparent);
+  opacity: 0;
+  transition: opacity 0.8s ease;
 }
 
-/* IDE-style animations */
-@keyframes typing {
-  from { width: 0; }
-  to { width: 100%; }
+.build-mode .build-gutter::before {
+  opacity: 0.3;
 }
 
-@keyframes blink {
-  0%, 50% { opacity: 1; }
-  51%, 100% { opacity: 0; }
+/* Section dividers */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.8s ease;
 }
 
-.typing-animation {
-  overflow: hidden;
-  white-space: nowrap;
-  border-right: 2px solid;
-  animation: typing 2s steps(40) forwards, blink 1s infinite;
+.section-divider.animate {
+  transform: scaleX(1);
 }
-
-/* Code block styling */
-.code-block {
-  font-family: 'Fira Code', 'Monaco', 'Cascadia Code', monospace;
-  background: #1e1e1e;
-  border: 1px solid #333;
-  border-radius: 4px;
-  padding: 1rem;
-  overflow-x: auto;
-}
-
-.light-theme .code-block {
-  background: #ffffff;
-  border: 1px solid #e1e4e8;
-  color: #24292e;
-}
-
-/* Terminal window styling */
-.terminal-window {
-  background: #1e1e1e;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-}
-
-.light-theme .terminal-window {
-  background: #ffffff;
-  border: 1px solid #e1e4e8;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-}
-
-.terminal-header {
-  background: #2d2d2d;
-  padding: 0.75rem 1rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.light-theme .terminal-header {
-  background: #f6f8fa;
-  border-bottom: 1px solid #e1e4e8;
-}
-
-.terminal-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-}
-
-.terminal-dot.red { background: #ff5f56; }
-.terminal-dot.yellow { background: #ffbd2e; }
-.terminal-dot.green { background: #27ca3f; }
